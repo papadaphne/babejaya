@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice - Babe Jaya Grafika</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-10 offset-md-1" id="invoice-container">
+                <div class="invoice-header">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-6 col-md-6">
+                            <h1>Babe Jaya Grafika</h1>
+                            <h2 class="text-muted">Invoice</h2>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-6 text-right">
+                            <img src="logobabe.png" alt="Babe Jaya Grafika" class="logo" style="max-width: 150px;">
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-6 col-md-6">
+                            <strong>Dari:</strong>
+                            <address>
+                                <strong>Babe Jaya Grafika</strong><br>
+                                Jl. Banjardowo Ratan Cilik Blok Depan No. 5<br>
+                                Genuk, Semarang<br>
+                                <abbr title="Phone">P:</abbr> 0877 0969 3244<br>
+                                E: babegrafika@gmail.com<br>
+                                W: www.babejayagrafika.com
+                            </address>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-6 text-right">
+                            <strong>Kepada:</strong>
+                            <address id="customer-address">
+                                </address>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-6 col-md-6">
+                            </div>
+                        <div class="col-xs-12 col-sm-6 col-md-6 text-right">
+                            <p><strong>Tanggal Invoice:</strong> <span id="invoice-date"></span></p>
+                            <p><strong>Invoice #:</strong> <span id="invoice-number"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="invoice-body">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">Detail Item</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="table-responsive">
+                                <table class="table table-condensed" id="invoice-table">
+                                    <thead>
+                                        <tr>
+                                            <td><strong>Item</strong></td>
+                                            <td class="text-center"><strong>Harga</strong></td>
+                                            <td class="text-center"><strong>Jumlah</strong></td>
+                                            <td class="text-right"><strong>Total</strong></td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="invoice-footer">
+                    <div class="row text-center">
+                        <div class="col-xs-12 col-sm-12 col-md-12">
+                            <div class="text-right">
+                                <p><strong>Subtotal: </strong> <span id="subtotal"></span></p>
+                                <p><strong>Pajak (<span id="tax-rate-display">0</span>%): </strong> <span id="tax-amount"></span></p>
+                                <h3><strong>Total: </strong> <span id="total-amount"></span></h3>
+                            </div>
+                            <hr>
+                            <div class="text-left">
+                                <strong>Informasi Pembayaran:</strong>
+                                <p>
+                                    Bank: BCA <br>
+                                    No. Rekening: 3530828289 <br>
+                                    Atas Nama: NURYANTO
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-sm-12 col-md-10 offset-md-1" id="controls">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Pengaturan Invoice</h5>
+                        <form id="invoice-form">
+                            <div class="form-group">
+                                <label for="customer-name">Nama Pelanggan:</label>
+                                <input type="text" class="form-control" id="customer-name" required>
+                            </div>
+                             <div class="form-group">
+                                <label for="customer-email">Email Pelanggan:</label>
+                                <input type="email" class="form-control" id="customer-email">
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-addr">Alamat Pelanggan:</label>
+                                <textarea class="form-control" id="customer-addr" rows="3"></textarea>
+                            </div>
+                            <hr>
+                            <h6>Item</h6>
+                            <div id="item-list">
+                                </div>
+                            <button type="button" class="btn btn-secondary" id="add-item">Tambah Item</button>
+                            <hr>
+                             <div class="form-group">
+                                <label for="tax-rate">Pajak (%):</label>
+                                <input type="number" class="form-control" id="tax-rate" value="0" min="0">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Buat Invoice</button>
+                            <button type="button" class="btn btn-success" id="print-invoice" style="display:none;">Cetak Invoice</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
